@@ -1,0 +1,88 @@
+# Lab 6: MCP and a custom QA agent
+
+**Time:** 2:20–2:40 · [← Lab 5](5-skills.md) · [Overview](../README.md) · [Lab 7 →](7-ship-it-and-wrap-up.md)
+
+## Goal
+
+Give Copilot a browser with the Playwright MCP server, then create a QA agent that checks the feature against its issue.
+
+## 1. Add the Playwright MCP server
+
+Every surface uses the same command:
+
+```plaintext
+npx -y @playwright/mcp@latest --headless --no-sandbox
+```
+
+<details open>
+<summary><strong>Copilot CLI</strong></summary>
+
+1. Enter `/mcp add`.
+2. For the name, enter `playwright`, then press <kbd>Tab</kbd>.
+3. Confirm the server type **STDIO** with <kbd>Enter</kbd>, then press <kbd>Tab</kbd>.
+4. Paste the command above.
+5. Press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save, then <kbd>Esc</kbd>.
+6. Enter `/mcp list` and check that `playwright` is listed.
+
+</details>
+
+<details>
+<summary><strong>VS Code</strong></summary>
+
+1. Run **MCP: Add Server** from the Command Palette and choose **Command (stdio)**.
+2. Paste the command, name the server `playwright` and choose **Workspace**. VS Code saves it in `.vscode/mcp.json`, so your team can get it too.
+3. Start the server from `.vscode/mcp.json` and trust it when asked.
+
+</details>
+
+<details>
+<summary><strong>GitHub Copilot app</strong></summary>
+
+Open **Customize** > **MCP servers** and add a local (stdio) server named `playwright` with the command above.
+
+</details>
+
+## 2. Let Copilot test in a browser
+
+```plaintext
+Start the app and use Playwright MCP to check filtering against the issue and our plan. Tell me what works and what doesn't, without making changes. Stop the server you started when you're done.
+```
+
+## 3. Create a QA agent
+
+A custom agent is a specialized version of Copilot defined in a Markdown profile: its purpose, its instructions and, optionally, which tools it may use.
+
+1. Send:
+
+   ```plaintext
+   Create a custom agent named QA in .github/agents/qa.agent.md. It should check features against their issues and agreed requirements, follow the repository instructions, run the quality-checks skill, use Playwright MCP to verify behavior, and add tests when coverage is missing.
+
+   Have it report each requirement as pass, fail, or blocked with supporting evidence. It must ask before changing implementation code, and it must not commit changes or open pull requests.
+
+   Just create the profile for now so I can review it.
+   ```
+
+2. Open `.github/agents/qa.agent.md`. The `description` in the frontmatter is required and tells you and Copilot what the agent is for; `name` is optional. Change anything you disagree with.
+
+## 4. Run the QA agent
+
+1. Select the agent. In the **CLI or app**, enter `/agent QA`. A new agent may not appear in the list yet, but the command still activates it. In **VS Code**, choose **QA** in the agent picker; if it isn't listed, run **Developer: Reload Window**.
+2. Send:
+
+   ```plaintext
+   Review the filtering feature against the issue and the decisions in our plan. Is it ready for a PR?
+   ```
+
+3. Read the pass, fail or blocked report. Let the agent add missing tests if you agree. It should ask before it touches implementation code.
+
+## Done when
+
+- Copilot checked the feature in a real browser through Playwright MCP.
+- Your QA agent produced a pass, fail or blocked report.
+
+## Finish early?
+
+- Switch back to the default agent and fix one finding from the QA report.
+- In VS Code, commit `.vscode/mcp.json` so the whole team gets the same MCP servers.
+
+[Next: Lab 7, Ship it →](7-ship-it-and-wrap-up.md)
