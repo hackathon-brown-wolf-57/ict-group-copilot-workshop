@@ -57,7 +57,7 @@ A custom agent is a specialized version of Copilot defined in a Markdown profile
    ```plaintext
    Create a custom agent named QA in .github/agents/qa.agent.md. It should check features against their issues and agreed requirements, follow the repository instructions, run the quality-checks skill, use Playwright MCP to verify behavior, and add tests when coverage is missing.
 
-   Have it report each requirement as pass, fail, or blocked with supporting evidence. It must ask before changing implementation code, and it must not commit changes or open pull requests.
+   Have it report each acceptance criterion as pass, fail, or blocked, with evidence for each verdict: the test that covers it, command output, or a screenshot. It must ask before changing implementation code, and it must not commit changes or open pull requests.
 
    Just create the profile for now so I can review it.
    ```
@@ -75,14 +75,17 @@ A custom agent is a specialized version of Copilot defined in a Markdown profile
 
 3. Read the pass, fail or blocked report. Let the agent add missing tests if you agree. It should ask before it touches implementation code.
 
+> [!NOTE]
+> **Evidence, not opinions.** A verdict that names the test, output or screenshot behind it can be checked by someone else. In vital infrastructure and other regulated work, for example under NIS2 or a secure development process such as IEC 62443-4-1, reviewers expect that kind of evidence for every requirement. Keep the report: it goes into your pull request in Lab 7.
+
 ## 5. Iterate until it's ready
 
 Agents rarely get everything right the first time. Work in short loops: fix one thing, verify it, repeat.
 
-1. If every requirement passed, give the QA agent a harder job first:
+1. If every acceptance criterion passed, give the QA agent a harder job first:
 
    ```plaintext
-   Use Playwright MCP to check the filters with the keyboard only, and check that the number of matching roles is announced as our accessibility instructions require. Report pass, fail or blocked with evidence.
+   Use Playwright MCP to check the filters with the keyboard only, and check that the number of matching assets is announced as our accessibility instructions require. Report pass, fail or blocked with evidence.
    ```
 
 2. Switch back to the default agent. In the **CLI or app**, enter `/agent` and choose **Default**. In **VS Code**, choose **Agent** in the agent picker.

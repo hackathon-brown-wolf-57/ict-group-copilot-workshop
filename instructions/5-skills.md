@@ -34,17 +34,18 @@ A skill is a folder with a `SKILL.md` file (a name, a description and instructio
 
 ## Part B: Create your own skill (10 minutes)
 
-Adding a job posting is a typical repeatable task: there's a schema, a house style and tests that count roles. Let Copilot write the skill.
+Adding a monitored asset is a typical repeatable task: there's a schema, a house style and tests that depend on the asset list. Let Copilot write the skill.
 
 1. Send:
 
    ```plaintext
-   Create a skill in .github/skills/add-job-posting/ with a SKILL.md and a template.md for adding a new job posting to this site. The skill should:
-   - follow the job schema in src/content.config.ts and use existing postings in src/content/jobs/ as the style reference
-   - reuse existing departments where possible and use a kebab-case file name, because the file name becomes the URL slug
-   - ask me for any missing details instead of inventing them
-   - never add jobs to the database or seed scripts
-   - check tests for hard-coded role counts that the new posting changes
+   Create a skill in .github/skills/add-asset/ with a SKILL.md and a template.md for adding a new monitored asset to Caldova Infra. The skill should:
+   - follow the asset schema in src/content.config.ts and use existing assets in src/content/assets/ as the style reference, including the body sections
+   - only use asset types and statuses that already exist in src/types/asset.ts
+   - use a kebab-case file name, because the file name becomes the URL slug and the asset ID on fault reports
+   - ask me for any missing details, such as availability, commissioning year, last inspection date and summary, instead of inventing them
+   - never add assets to the database or its migrations, because assets live in Markdown
+   - check tests for hard-coded asset counts or names that the new asset changes
    - finish by running the quality-checks skill
    Just create the skill for now so I can review it.
    ```
@@ -54,25 +55,27 @@ Adding a job posting is a typical repeatable task: there's a schema, a house sty
 4. Use it:
 
    ```plaintext
-   Add a full-time Platform Engineer role in the Technology department, based in Utrecht, Netherlands.
+   Add a vital pumping station named Houten Zuid Pumping Station in Houten, Utrecht. It's operational.
    ```
 
-5. Check that Copilot used your skill, asked for any missing details, created a new file in `src/content/jobs/` and ran the quality checks. Start the app and confirm that **Utrecht** now appears in your location filter.
+5. Check that Copilot used your skill and asked for the details you left out instead of inventing them. Answer its questions, for example 99.5% availability, commissioned in 2008 and last inspected on 2 December 2026. Then check that it created `src/content/assets/houten-zuid-pumping-station.md` and ran the quality checks.
+6. Start the app and open the new asset's card and detail page. Filter by **Pumping station**: you should now see 4.
 
 > [!TIP]
-> Any workflow you explain to a colleague more than twice is a candidate for a skill: release notes, adding an API endpoint, a migration checklist or a review checklist.
+> Any workflow you explain to a colleague more than twice is a candidate for a skill: release notes, adding an API endpoint, a review checklist, or turning requirements into FAT test cases.
 
 ## Done when
 
 - The quality-checks skill reports results in the new format.
-- Your add-job-posting skill exists and added the Utrecht role.
+- Your add-asset skill exists and added Houten Zuid Pumping Station.
 
 ## Extra challenges
 
 Ahead of the agenda? Try these:
 
-- Ask Copilot to add a short checklist to your skill for reviewing a new posting before it's published.
+- Ask Copilot to add a short checklist to your skill for reviewing a new asset before it's published, for example that a vital asset's maintenance notes name its change and test procedure.
 - Create a `release-notes` skill that writes release notes from the pull requests merged into `main`, grouped into features, fixes and documentation, in plain language for non-developers. Try it in [Lab 7](7-ship-it-and-wrap-up.md) after you merge.
+- Write a skill for your own team's workflow, such as `plc-code-review`, which reviews Structured Text against your naming conventions and requirements, or `fat-test-cases`, which drafts FAT test cases from a requirements document. The [stack starters](../stack-starters.md) have prompts to start from. Don't use company code or data: this repository is public.
 - Browse community skills in [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/main/skills) and pick one that would help your team.
 
 [Next: Lab 6, MCP and a custom QA agent →](6-agents-and-mcp.md)

@@ -7,11 +7,20 @@ ICT Group Dev AI Day · Friday 11 December 2026 · Organization: [hackathon-brow
 | Repository | Purpose |
 |---|---|
 | [ict-group-copilot-workshop](https://github.com/hackathon-brown-wolf-57/ict-group-copilot-workshop) | Workshop instructions (this repository) |
-| [caldova-careers](https://github.com/hackathon-brown-wolf-57/caldova-careers) | Template repository that participants copy |
-| [caldova-natethebuilder](https://github.com/hackathon-brown-wolf-57/caldova-natethebuilder) | Facilitator demo repository, created from the template |
+| [caldova-infra](https://github.com/hackathon-brown-wolf-57/caldova-infra) | Template repository that participants copy: the Caldova Infra app and the industrial lock-gate track |
+| [caldova-infra-natethebuilder](https://github.com/hackathon-brown-wolf-57/caldova-infra-natethebuilder) | Facilitator demo repository, created from the template |
 
 > [!IMPORTANT]
 > Don't put the sign-up link in any repository: the organization's repositories are public. Share it on a slide or in the chat.
+
+## Know the room
+
+ICT Group builds industrial software for clients in vital infrastructure, public mobility, high tech, automotive and logistics, so expect PLC and SCADA engineers, test engineers, and .NET, Java and embedded developers.
+
+- The core path uses a web app because it runs, tests and previews anywhere. Say early that the habits transfer to any language, and show the `industrial/lock-gate/` folder.
+- Point PLC, SCADA and test engineers to the [industrial level](instructions/8-challenge-round.md#industrial-level-lock-gate-traceability-45-minutes-or-more) of Lab 8 once they've done Lab 4, or straight after Lab 2 if they prefer it to the web app.
+- Work through the industrial level yourself before the session, so you can coach people through checking the traceability matrix against the code.
+- Share the [stack starters](stack-starters.md) in the wrap-up, and remind people not to put client code or data in this public organization.
 
 ## Organization checklist
 
@@ -20,7 +29,7 @@ Check these in the organization settings before participants arrive.
 - [ ] **Copilot seats:** participants get a seat when they join through the sign-up link. Test with a second account and check <https://github.com/settings/copilot>.
 - [ ] **Copilot policies:** Copilot CLI, Copilot Chat in the IDE and Copilot Chat on github.com are enabled. Also enable **MCP servers in Copilot** (Labs 1 and 6) and, optionally, **Copilot code review** (Lab 7) and **Copilot cloud agent** (Lab 8).
 - [ ] **Codespaces:** to have the organization pay for codespaces, enable Codespaces for all members with organization ownership and set a Codespaces budget. Otherwise participants can still create codespaces on these public repositories, billed to their personal account's free monthly usage.
-- [ ] **Actions:** allowed for the organization's repositories, including `actions/checkout`, `actions/setup-node` and `actions/upload-artifact`. The template's bootstrap workflow creates the 9 issues in each new repository.
+- [ ] **Actions:** allowed for the organization's repositories, including `actions/checkout`, `actions/setup-node` and `actions/upload-artifact`. The template's bootstrap workflow creates the 11 issues in each new repository.
 - [ ] **Repository creation:** members can create public repositories.
 
 ## Run of show
@@ -33,20 +42,20 @@ Check these in the organization settings before participants arrive.
 | 1:10–1:40 | Lab 3 | Stress the decomposition prompt and answering the plan questions. Autopilot takes several minutes. |
 | 1:40–1:50 | Break | Autopilot runs can continue during the break. |
 | 1:50–2:05 | Lab 4 | Instructions change behavior without changing the prompt. The accessibility file shows path-specific instructions at work. |
-| 2:05–2:25 | Lab 5 | Part B, the add-job-posting skill, is new compared with the original lab. |
+| 2:05–2:25 | Lab 5 | Part B, the add-asset skill, is new compared with the original lab. Check that the skill asks for missing details instead of inventing them. |
 | 2:25–2:45 | Lab 6 | Playwright MCP needs Chromium, which the codespace installs. Step 5 is the iterate loop: fix one thing, verify, repeat. |
 | 2:45–2:55 | Lab 7 | Merge with `/pr agentmerge`, `/pr-merge` or on GitHub. |
-| 2:55–3:00 | Wrap-up | Team playbook and Q&A. Remind participants to fork their repositories. |
+| 2:55–3:00 | Wrap-up | Team playbook, stack starters and Q&A. Remind participants to fork their repositories. |
 
 ## Pacing
 
-The core path fills the agenda for most participants. Every lab ends with **Extra challenges**, and [Lab 8: Challenge round](instructions/8-challenge-round.md) has four levels, from a 15-minute single-prompt exercise to open-ended work, so fast participants don't run out of work.
+The core path fills the agenda for most participants. Every lab ends with **Extra challenges**, and [Lab 8: Challenge round](instructions/8-challenge-round.md) has four levels, from a 15-minute single-prompt exercise to open-ended work, plus an industrial level of 45 minutes or more, so fast participants don't run out of work.
 
 | Checkpoint | Most participants should have | If the room is behind |
 |---|---|---|
 | 1:10 | Merged the Lab 2 PR | Skip the prompt makeover and merge before the checks finish. |
 | 1:40 | Filtering working in the browser | Let autopilot finish during the break. |
-| 2:25 | Accessibility instructions applied and the add-job-posting skill created | Skip Part A of Lab 5. |
+| 2:25 | Accessibility instructions applied and the add-asset skill created | Skip Part A of Lab 5. |
 | 2:45 | A QA report and one fix | Skip step 2 and step 5 of Lab 6. |
 
 If the room is ahead, point people to the extra challenges and then to Lab 8.
@@ -71,4 +80,4 @@ If the room is ahead, point people to the extra challenges and then to Lab 8.
 
 - The organization and all its repositories are deleted on 14 December 2026 at 00:00 UTC (01:00 CET).
 - Remind participants to fork their repositories to their personal accounts.
-- To keep the workshop, copy `ict-group-copilot-workshop` and `caldova-careers` to a persistent account or organization before then.
+- To keep the workshop, copy `ict-group-copilot-workshop` and `caldova-infra` to a persistent account or organization before then.

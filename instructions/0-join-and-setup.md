@@ -4,7 +4,7 @@
 
 ## Goal
 
-Join the workshop organization, create your own copy of Caldova Careers, and open it in your chosen surface.
+Join the workshop organization, create your own copy of Caldova Infra, and open it in your chosen surface.
 
 ## 1. Join the organization
 
@@ -18,14 +18,14 @@ Join the workshop organization, create your own copy of Caldova Careers, and ope
 
 ## 2. Create your repository from the template
 
-1. Open <https://github.com/hackathon-brown-wolf-57/caldova-careers>.
+1. Open <https://github.com/hackathon-brown-wolf-57/caldova-infra>.
 2. Select **Use this template** > **Create a new repository**.
 3. Fill in:
    - **Owner:** `hackathon-brown-wolf-57`
-   - **Repository name:** `caldova-<your-github-handle>`, for example `caldova-octocat`
+   - **Repository name:** `caldova-infra-<your-github-handle>`, for example `caldova-infra-octocat`
    - **Visibility:** Public
 4. Select **Create repository**.
-5. Open the **Issues** tab. Within about a minute a workflow creates **9 issues**, then removes itself in a cleanup commit. Refresh until they appear.
+5. Open the **Issues** tab. Within about a minute a workflow creates **11 issues**, then removes itself in a cleanup commit. Refresh until they appear.
 
 > [!TIP]
 > No issues after two minutes? Open **Actions** > **Bootstrap issues** > **Run workflow**.
@@ -45,7 +45,7 @@ Join the workshop organization, create your own copy of Caldova Careers, and ope
    npm run dev
    ```
 
-5. Open forwarded port **4321**: select **Open in Browser** in the notification, or use the **Ports** panel. Check that Caldova Careers lists **14 roles**.
+5. Open forwarded port **4321**: select **Open in Browser** in the notification, or use the **Ports** panel. Check that Caldova Infra lists **14 assets**, and open one to see its detail page and the fault report form.
 6. Back in the terminal, stop the server with <kbd>Ctrl</kbd>+<kbd>C</kbd>.
 
 To use VS Code desktop instead of the browser, open the Command Palette in the codespace and run **Codespaces: Open in VS Code Desktop**.
@@ -57,7 +57,7 @@ To use VS Code desktop instead of the browser, open the Command Palette in the c
 
 You need Git, Node.js 24 or later, and the GitHub Copilot app from <https://github.com/features/ai/github-app>. Sign in with the same personal GitHub account.
 
-1. In the app, select **+** next to **Sessions**, then **Add GitHub repository** (or **Clone**), and choose `hackathon-brown-wolf-57/caldova-<your-github-handle>`.
+1. In the app, select **+** next to **Sessions**, then **Add GitHub repository** (or **Clone**), and choose `hackathon-brown-wolf-57/caldova-infra-<your-github-handle>`.
 2. Start a session on the repository with environment **This computer** and workspace **Current checkout**. A new worktree would need its own dependency install.
 3. Ask Copilot to prepare the project:
 
@@ -65,7 +65,7 @@ You need Git, Node.js 24 or later, and the GitHub Copilot app from <https://gith
    Install the dependencies with npm ci, install Playwright Chromium with npx playwright install chromium, and run npm run db:setup. Tell me if anything fails.
    ```
 
-4. Ask Copilot to start the app, open <http://localhost:4321> and check that 14 roles are listed. Then ask it to stop the server.
+4. Ask Copilot to start the app, open <http://localhost:4321> and check that 14 assets are listed. Then ask it to stop the server.
 
 </details>
 
@@ -74,7 +74,7 @@ You need Git, Node.js 24 or later, and the GitHub Copilot app from <https://gith
 The template includes a second dev container configuration, `.devcontainer/copilot-app-host/devcontainer.json`. It adds the Copilot host service so the GitHub Copilot app can run sessions inside a codespace. This is a preview and may not be available for your account.
 
 1. In your repository, select **Code** > **Codespaces** > **…** > **New with options**.
-2. Under **Dev container configuration**, choose **Caldova Careers (Copilot app host, preview)** and create the codespace.
+2. Under **Dev container configuration**, choose **Caldova Infra (Copilot app host, preview)** and create the codespace.
 3. In the GitHub Copilot app, choose the codespace as the environment when you start a session.
 
 If it doesn't appear, use the app on your laptop or a codespace with the CLI or VS Code instead.
@@ -82,7 +82,7 @@ If it doesn't appear, use the app on your laptop or a codespace with the CLI or 
 ## Done when
 
 - You're a member of the organization and Copilot is active for your account.
-- Your `caldova-<your-github-handle>` repository has 9 issues.
-- The app runs and lists 14 roles.
+- Your `caldova-infra-<your-github-handle>` repository has 11 issues.
+- The app runs and lists 14 assets.
 
 [Next: Lab 1, Meet your agent →](1-meet-your-agent.md)

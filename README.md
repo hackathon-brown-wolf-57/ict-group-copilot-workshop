@@ -4,7 +4,9 @@
 
 A 3-hour hands-on workshop by Nathan Brahmbhatt, Solution Engineer at Microsoft Netherlands.
 
-You'll take a small but realistic web app from GitHub issue to merged pull request with GitHub Copilot as your coding agent. Along the way you'll practise the habits that make agents useful every day: clear prompts, planning and task decomposition, repository instructions, reusable skills, MCP tools and custom agents. Every lab works in **Copilot CLI**, **VS Code** and the **GitHub Copilot app**, so you can take it straight back to your own workflow.
+You'll work on **Caldova Infra**, the asset-monitoring portal of a fictional operator of tunnels, bridges, locks, pumping stations and a storm-surge barrier in the Netherlands, and take it from GitHub issue to merged pull request with GitHub Copilot as your coding agent. Along the way you'll practise the habits that make agents useful every day: clear prompts, planning and task decomposition, repository instructions, reusable skills, MCP tools and custom agents. The repository also has an **industrial track**: lock-gate control logic in IEC 61131-3 Structured Text, with requirements to trace to code and acceptance tests.
+
+Every lab works in **Copilot CLI**, **VS Code** and the **GitHub Copilot app**, so you can take it straight back to your own workflow.
 
 ## What you'll learn
 
@@ -15,6 +17,8 @@ You'll take a small but realistic web app from GitHub issue to merged pull reque
 - Turn repeatable workflows into skills that Copilot loads when they're relevant.
 - Extend Copilot with MCP servers and create a custom QA agent.
 - Review, ship and merge agent work through pull requests.
+- Keep agent work traceable: plans as design records, tests and QA reports as evidence, and a human review before every merge.
+- Apply the same workflow to industrial code: explain Structured Text, trace requirements to code and draft factory acceptance tests.
 
 ## Agenda
 
@@ -31,7 +35,7 @@ You'll take a small but realistic web app from GitHub issue to merged pull reque
 | 2:45–2:55 | [Lab 7: Ship it](instructions/7-ship-it-and-wrap-up.md) |
 | 2:55–3:00 | Wrap-up, team playbook and Q&A |
 
-Times are relative to the start of the session. Ahead of the agenda? Every lab ends with extra challenges, and [Lab 8: Challenge round](instructions/8-challenge-round.md) has four levels of practice on the other issues in your repository. Keep the [cheat sheet](cheatsheet.md) open in a tab.
+Times are relative to the start of the session. Ahead of the agenda? Every lab ends with extra challenges, and [Lab 8: Challenge round](instructions/8-challenge-round.md) has four levels of practice on the other issues in your repository, plus an [industrial level](instructions/8-challenge-round.md#industrial-level-lock-gate-traceability-45-minutes-or-more) for PLC, SCADA and test engineers. Keep the [cheat sheet](cheatsheet.md) open in a tab, and take the [stack starters](stack-starters.md) back to work: prompts for PLC and SCADA, C# and .NET, Java, C and C++, and Python.
 
 ## Before you start
 
@@ -58,13 +62,13 @@ Each lab has steps for every surface in expandable sections. Labs 3 to 7 continu
 ## Repositories
 
 - **This repository** has the workshop instructions. It's kept separate from the app so the instructions don't end up in Copilot's context while you work.
-- **[caldova-careers](https://github.com/hackathon-brown-wolf-57/caldova-careers)** is the template for your own app repository. Caldova Careers is the careers site of a fictional pharmaceutical company, built with Astro, Tailwind CSS, Drizzle ORM with SQLite, Vitest and Playwright.
+- **[caldova-infra](https://github.com/hackathon-brown-wolf-57/caldova-infra)** is the template for your own app repository. Caldova Infra lets a fictional vital-infrastructure operator monitor its 14 assets and lets anyone report a fault. It's built with Astro, Tailwind CSS, Drizzle ORM with SQLite, Vitest and Playwright, and its `industrial/lock-gate/` folder holds the Structured Text and requirements for the industrial track.
 
 Facilitators: see the [facilitator guide](facilitator-guide.md).
 
 ## Credits and licence
 
-Adapted by Nathan Brahmbhatt from [Coding with agents in GitHub Copilot CLI (ILL234)](https://github.com/microsoft/frontiertour27-ILL234-coding-with-agents-in-github-copilot-cli) by [Christopher Harrison](https://github.com/geektrainer), and the [Caldova Careers](https://github.com/github-samples/caldova-careers) sample app. Changes: a 3-hour format, steps for Copilot CLI, VS Code and the GitHub Copilot app, new prompting, instruction, skill-authoring and QA exercises, a challenge round, and setup for the workshop organization.
+Adapted by Nathan Brahmbhatt from [Coding with agents in GitHub Copilot CLI (ILL234)](https://github.com/microsoft/frontiertour27-ILL234-coding-with-agents-in-github-copilot-cli) by [Christopher Harrison](https://github.com/geektrainer), and the [Caldova Careers](https://github.com/github-samples/caldova-careers) sample app, which Caldova Infra is based on. Changes: a 3-hour format, steps for Copilot CLI, VS Code and the GitHub Copilot app, an infrastructure-monitoring app and an industrial PLC track, new prompting, instruction, skill-authoring, QA and traceability exercises, a challenge round, stack starters, and setup for the workshop organization.
 
 Documentation is licensed under [CC BY-SA 4.0](LICENSE-DOCS) and code under the [MIT License](LICENSE). See also [instructions/LICENSE](instructions/LICENSE).
 

@@ -1,6 +1,6 @@
 # Cheat sheet
 
-[Overview](README.md)
+[Overview](README.md) · [Stack starters](stack-starters.md)
 
 | Task | Copilot CLI | VS Code | GitHub Copilot app |
 |---|---|---|---|

@@ -10,8 +10,8 @@ See how the quality of a prompt changes the result, then make a small change, re
 
 | Part | Question it answers | Example |
 |---|---|---|
-| **Goal** | What outcome do you want? | Show each job's location on the role cards |
-| **Context** | What should the agent use? | The existing location in the job data, the list page |
+| **Goal** | What outcome do you want? | Show each asset's location on the asset cards |
+| **Context** | What should the agent use? | The existing location in the asset data, the list page |
 | **Constraints** | What must not change? | Keep the card layout as it is |
 | **Verification** | How do you both know it's done? | Update the tests and run the relevant checks |
 
@@ -20,15 +20,15 @@ See how the quality of a prompt changes the result, then make a small change, re
 Agents are just as useful for understanding code as for writing it. Send:
 
 ```plaintext
-Where are the role cards on the list page rendered, and which tests check what a card shows? Don't change anything.
+Where are the asset cards on the list page rendered, and which tests check what a card shows? Don't change anything.
 ```
 
-You should hear about `src/components/RoleCard.astro` and `e2e-tests/home.spec.ts`.
+You should hear about `src/components/AssetCard.astro` and `e2e-tests/home.spec.ts`.
 
-Now point Copilot at an exact file instead of letting it search. In the CLI and the app, type `@` and pick the file. In VS Code, type `#` and pick the file in place of `@src/lib/jobs.ts`.
+Now point Copilot at an exact file instead of letting it search. In the CLI and the app, type `@` and pick the file. In VS Code, type `#` and pick the file in place of `@src/lib/assets.ts`.
 
 ```plaintext
-Explain what @src/lib/jobs.ts does and which pages and tests use it. Don't change anything.
+Explain what @src/lib/assets.ts does and which pages and tests use it. Don't change anything.
 ```
 
 Pointing at files keeps the agent focused, which matters more as repositories grow.
@@ -53,13 +53,13 @@ Pointing at files keeps the agent focused, which matters more as repositories gr
 1. Create a branch:
 
    ```plaintext
-   Create and switch to a new branch named role-locations.
+   Create and switch to a new branch named asset-locations.
    ```
 
 2. Send a prompt with all four parts:
 
    ```plaintext
-   Show each job's location as a label in the role cards on the list page. Use the existing location from the job data. Keep the card layout as it is, update the tests for the new behavior, and run the relevant checks.
+   Show each asset's location as a label in the asset cards on the list page. Use the existing location from the asset data. Keep the card layout as it is, update the tests for the new behavior, and run the relevant checks.
    ```
 
 ## 4. Review the change
@@ -70,8 +70,8 @@ Pointing at files keeps the agent focused, which matters more as repositories gr
 
 Check that:
 
-- `src/components/RoleCard.astro` now shows the location.
-- `e2e-tests/home.spec.ts` changed. The starter test asserted that locations such as "Remote (US & Canada)" do **not** appear on cards, so it had to be updated.
+- `src/components/AssetCard.astro` now shows the location.
+- `e2e-tests/home.spec.ts` changed. The starter test asserted that locations such as "Rotterdam, Zuid-Holland" do **not** appear on cards, so it had to be updated.
 - Copilot ran the checks and they pass.
 
 ## 5. Iterate
@@ -111,7 +111,7 @@ Then open a pull request:
 The **Run tests** checks on your PR take a few minutes. Use the time to practise: rewrite each prompt below with a goal, context, constraints and verification.
 
 1. `Add sorting.`
-2. `Fix the apply form.`
+2. `Fix the fault-report form.`
 3. `Write some tests.`
 
 Then switch to **Plan** mode (see step 2), send your sorting prompt and compare the plan with what you got for `Add locations to the cards.` Don't build it: keep the prompt for [Lab 8](8-challenge-round.md). Switch back afterwards.
@@ -119,9 +119,9 @@ Then switch to **Plan** mode (see step 2), send your sorting prompt and compare 
 <details>
 <summary>Example rewrites</summary>
 
-1. `Add a sort control to the roles list on the home page so candidates can sort by title (A–Z and Z–A) and by posted date (newest and oldest first). Keep newest first as the default. Put the sorting logic in a pure helper in src/lib/ with unit tests, give the control a visible label and data-testid="role-sort", and add Playwright tests for one title sort and one date sort. Run the quality checks.`
-2. `Review the apply form on the role detail pages against .github/instructions/ui.instructions.md. List gaps in labels, required fields and validation messages in priority order, with the file for each. Don't change anything yet.`
-3. `Add unit tests for the helpers in src/lib/jobs.ts that aren't covered yet, following .github/instructions/unit-tests.instructions.md. Don't change the helpers. Run npm run test:unit and list the cases you added.`
+1. `Add a sort control to the asset list on the home page so operators can sort by name (A–Z and Z–A), by last inspection (newest and oldest first) and by availability (lowest first, so problem assets surface quickly). Keep newest inspection first as the default. Put the sorting logic in a pure helper in src/lib/ with unit tests, give the control a visible label and data-testid="asset-sort", and add Playwright tests for one name sort and one inspection-date sort. Run the quality checks.`
+2. `Review the fault-report form on the asset detail pages against .github/instructions/ui.instructions.md. List gaps in labels, required fields and validation messages in priority order, with the file for each. Don't change anything yet.`
+3. `Find the edge cases in src/lib/assets.ts that the existing unit tests don't cover, such as assets inspected on the same day, and add tests for them following .github/instructions/unit-tests.instructions.md. Don't change the helpers. Run npm run test:unit and list the cases you added.`
 
 The second rewrite asks for a review instead of a fix: when you don't know yet what's wrong, ask before you change.
 
@@ -140,7 +140,7 @@ The second rewrite asks for a review instead of a fix: when you don't know yet w
 
 ## Done when
 
-- Role cards show the location, the checks pass and your PR is merged.
+- Asset cards show the location, the checks pass and your PR is merged.
 - You've rewritten at least two of the makeover prompts.
 
 ## Extra challenges
@@ -149,6 +149,6 @@ Ahead of the agenda? Try these:
 
 - Before you merge, run `/review` (CLI or app) or request **Copilot** as a reviewer on the PR.
 - Ask Copilot to explain the diff as if it were reviewing a colleague's PR.
-- Send your rewritten apply-form prompt and check the findings against `.github/instructions/ui.instructions.md` yourself. Which one would you fix first?
+- Send your rewritten fault-report-form prompt and check the findings against `.github/instructions/ui.instructions.md` yourself. Which one would you fix first?
 
 [Next: Lab 3, Plan and decompose →](3-plan-and-decompose.md)

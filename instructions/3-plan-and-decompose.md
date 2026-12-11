@@ -4,10 +4,10 @@
 
 ## Goal
 
-Use plan mode to turn the issue **Filter roles by department and location** into small, verifiable steps, then let the agent build it while you stay in control.
+Use plan mode to turn the issue **Filter assets by type and status** into small, verifiable steps, then let the agent build it while you stay in control.
 
 > [!IMPORTANT]
-> Labs 3 to 7 continue the same conversation on the `role-filters` branch. Stay on the same surface, and don't merge until Lab 7.
+> Labs 3 to 7 continue the same conversation on the `asset-filters` branch. Stay on the same surface, and don't merge until Lab 7.
 
 ## Modes
 
@@ -24,7 +24,7 @@ Use plan mode to turn the issue **Filter roles by department and location** into
 3. Send:
 
    ```plaintext
-   Switch to main, pull the latest changes, and create a new branch named role-filters.
+   Switch to main, pull the latest changes, and create a new branch named asset-filters.
    ```
 
 4. Add the issue to your prompt:
@@ -34,7 +34,7 @@ Use plan mode to turn the issue **Filter roles by department and location** into
 
 1. Press <kbd>Tab</kbd> twice to open the **Issues** tab.
 2. Press <kbd>A</kbd> to show all issues.
-3. Use the arrow keys to highlight **Filter roles by department and location**.
+3. Use the arrow keys to highlight **Filter assets by type and status**.
 4. Press <kbd>C</kbd> to add it to your prompt and return to the session. The prompt now starts with `#7` or a similar number.
 
 </details>
@@ -49,7 +49,7 @@ Copy the issue URL from your repository's **Issues** tab and paste it at the sta
 <details>
 <summary><strong>GitHub Copilot app</strong></summary>
 
-Type `#` and choose **Filter roles by department and location**.
+Type `#` and choose **Filter assets by type and status**.
 
 </details>
 
@@ -68,6 +68,9 @@ Type `#` and choose **Filter roles by department and location**.
 
 > [!TIP]
 > Decomposition is the skill to practise here. A good plan has steps small enough to review, explicit decisions and a check for every step. The same habit makes all your prompts better.
+
+> [!NOTE]
+> **The plan is your design record.** In vital infrastructure and other regulated work, reviewers and auditors want to know what was decided and why. An approved plan with explicit decisions is that record. Keep it with the work, for example by asking Copilot to summarize the decisions in the pull request description in Lab 7.
 
 ## 3. Build
 
@@ -105,7 +108,7 @@ Watch Copilot work through the plan, write code and run the tests. This takes se
    Start the app so I can try the filtering feature in my browser. Tell me the URL and leave the server running.
    ```
 
-5. Filter by department, by location and by both. Reset the filters, and pick a combination with no results to see the empty state.
+5. Filter by type, by status and by both. Reset the filters, and pick a combination with no results to see the empty state.
 6. Send `Stop the development server you started.`
 
 > [!IMPORTANT]
@@ -129,7 +132,7 @@ Ahead of the agenda? Try these:
   Switch the new session to **Plan** mode and send:
 
   ```plaintext
-  Read the issue "Add department pages" in this repository. Break it into three to five sub-issues that can each be built, reviewed and merged on their own. For each one, give a title, acceptance criteria, the files likely to change and how it will be tested. Say which sub-issues can be built in parallel. Don't change any files.
+  Read the issue "Add asset-type pages" in this repository. Break it into three to five sub-issues that can each be built, reviewed and merged on their own. For each one, give a title, acceptance criteria, the files likely to change and how it will be tested. Say which sub-issues can be built in parallel. Don't change any files.
   ```
 
   Compare the result with how you would have split it. If you're happy with it, ask Copilot to create the sub-issues on GitHub and link them to the original issue. You can build them in [Lab 8](8-challenge-round.md).

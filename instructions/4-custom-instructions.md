@@ -31,7 +31,7 @@ See how repository instructions shape Copilot's work, then change a coding stand
 3. In your Lab 3 conversation, ask:
 
    ```plaintext
-   Which instruction files apply when you edit src/lib/jobs.ts, and which apply when you edit e2e-tests/home.spec.ts? Don't change anything.
+   Which instruction files apply when you edit src/lib/assets.ts, and which apply when you edit e2e-tests/home.spec.ts? Don't change anything.
    ```
 
 ## 2. Change a coding standard
@@ -61,14 +61,15 @@ Path-specific instructions load only when Copilot works on matching files, so th
 
    ```markdown
    ---
-   description: 'Accessibility rules for Caldova Careers pages and components'
+   description: 'Accessibility rules for Caldova Infra pages and components'
    applyTo: '**/*.astro'
    ---
 
    # Accessibility rules
 
    - Every search, filter, sort or form control has a visible label that is connected to the control.
-   - When a search, filter or sort changes the roles list, announce the number of matching roles in an `aria-live="polite"` region.
+   - When a search, filter or sort changes the asset list, announce the number of matching assets in an `aria-live="polite"` region.
+- Never show status with colour alone: every status tag also has a text label.
    - Every control works with the keyboard alone, and the focus indicator stays visible.
    - Empty states explain why nothing is shown and offer a way to reset.
    ```
@@ -79,7 +80,7 @@ Path-specific instructions load only when Copilot works on matching files, so th
    Review the filter controls you built against the instruction files that apply to them, including the new accessibility instructions. Fix any gaps, update the tests to cover them, and run the relevant checks.
    ```
 
-3. Review the changes. Did Copilot add a live region for the number of matching roles? Did it change only what the rules required?
+3. Review the changes. Did Copilot add a live region for the number of matching assets? Did it change only what the rules required?
 
 ## 4. Back at work
 
@@ -102,5 +103,6 @@ Ahead of the agenda? Try these:
 - Ask Copilot to draft one more path-specific instruction file based on patterns it sees in `src/components/`, then review the draft before you keep it.
 - Ask `Which instruction files did you use for your last change, and which rule changed the result most?`
 - Draft the five instructions you'd add to your own team's main repository: how to build and test, the conventions new colleagues always miss, and what the agent must never do. Keep the draft outside this public repository.
+- Work on PLC code? Instructions work for any language. Write instructions for Structured Text in the [industrial level of Lab 8](8-challenge-round.md#industrial-level-lock-gate-traceability-45-minutes-or-more).
 
 [Next: Lab 5, Skills →](5-skills.md)

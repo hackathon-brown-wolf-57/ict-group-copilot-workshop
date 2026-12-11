@@ -27,11 +27,17 @@ Review the feature, open a pull request, let Copilot help review it, and merge.
    ```
 
    In the **app**, you can also use `/pr-resolve-comments`.
-6. Merge:
+6. Make the pull request your audit trail. It should bring together the issue, the decisions from your plan, the diff, the test results, the QA report and a human approval. If the description doesn't have the plan's decisions and the QA verdicts yet, send:
+
+   ```plaintext
+   Update the pull request description with the decisions from our plan and the QA agent's pass, fail or blocked report.
+   ```
+
+7. Merge:
    - **CLI:** after your review, enter `/pr agentmerge`. Copilot watches the checks and merges when they pass. It doesn't bypass required approvals, branch protection or repository settings.
    - **App:** enter `/pr-merge`. If checks fail or review comments need work, use `/pr-fix-checks` or `/pr-resolve-comments`.
    - **VS Code:** merge on GitHub, or from the GitHub Pull Requests view.
-7. Confirm the PR is merged and the filtering issue is closed.
+8. Confirm the PR is merged and the filtering issue is closed.
 
 ## Productivity commands worth remembering
 
@@ -55,6 +61,7 @@ Take these habits back to your team:
 4. **Prompt with goal, context, constraints and verification.**
 5. **Review everything.** You own the pull request, not the agent.
 6. **Share the setup.** Commit MCP configuration, skills and custom agents so the whole team gets the same tools.
+7. **Keep it traceable.** Link every change to an issue, keep the plan's decisions and the QA evidence in the pull request, and have a person approve before anything merges.
 
 ## Keep your work
 
@@ -68,6 +75,7 @@ The workshop organization is deleted on 14 December 2026. To keep your repositor
 
 - If you created the `release-notes` skill in Lab 5, ask `Write release notes for everything we merged today.`
 - In the CLI, export this session with `/share file` and skim it. Which prompts would you reuse with your team?
-- Take on [Lab 8: Challenge round](8-challenge-round.md).
+- Take on [Lab 8: Challenge round](8-challenge-round.md). PLC, SCADA or test engineer? Start with the [industrial level](8-challenge-round.md#industrial-level-lock-gate-traceability-45-minutes-or-more).
+- Take the [stack starters](../stack-starters.md) back to work: prompts for PLC and SCADA, C# and .NET, Java, C and C++, and Python.
 
 [Lab 8: Challenge round →](8-challenge-round.md)

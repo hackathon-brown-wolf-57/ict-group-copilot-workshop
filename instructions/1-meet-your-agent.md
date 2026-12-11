@@ -69,7 +69,7 @@ MCP (Model Context Protocol) servers give Copilot extra tools. Copilot CLI and t
 2. Send:
 
    ```plaintext
-   Using GitHub MCP, find the issue in this repository titled "Filter roles by department and location". Give me its URL and a short summary. Don't change anything.
+   Using GitHub MCP, find the issue in this repository titled "Filter assets by type and status". Give me its URL and a short summary. Don't change anything.
    ```
 
    In VS Code, if no GitHub tools are available, replace "Using GitHub MCP" with "Using the GitHub CLI". `gh` is installed and signed in in the codespace.
@@ -128,8 +128,9 @@ Approve tool calls as they appear, once or for the session. You'll switch betwee
 
 Ahead of the agenda? Try these:
 
-- Ask Copilot how job postings are stored and how the apply flow saves data, then compare its answer with `README.md`.
-- Ask for a Mermaid diagram of how the home page gets its job data, and check the diagram against the code.
+- Ask Copilot how assets are stored and how a fault report is validated and saved, then compare its answer with `README.md`.
+- Ask for a Mermaid diagram of how the home page gets its asset data, and check the diagram against the code.
+- Peek at the industrial track: ask Copilot to explain the state machine in `industrial/lock-gate/FB_LockGate.st` in plain language, without changing anything. You can take it further in the [industrial level of Lab 8](8-challenge-round.md#industrial-level-lock-gate-traceability-45-minutes-or-more).
 - Ask which checks you should run before you open a pull request in this repository, and where that's documented.
 
 [Next: Lab 2, Prompting fundamentals →](2-prompting-fundamentals.md)
