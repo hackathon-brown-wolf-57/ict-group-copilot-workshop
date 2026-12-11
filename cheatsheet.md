@@ -24,6 +24,8 @@
 | Merge | `/pr agentmerge` | Merge on GitHub | `/pr-merge` |
 | Code review | `/review` | Request **Copilot** as a reviewer on the PR | `/review` |
 | Generate instructions | `/init` | **Chat: Open Customizations** > **Instructions** | `/init` |
+| Run subtasks in parallel | `/fleet` followed by your prompt | | `/fleet` followed by your prompt |
+| Hand a task to Copilot cloud agent | `/delegate` followed by your prompt | Assign the issue to **Copilot** on GitHub | A session in the **Cloud** environment |
 
 ## Prompt pattern
 

@@ -1,6 +1,6 @@
 # Lab 2: Prompting fundamentals and your first pull request
 
-**Time:** 0:45–1:05 · [← Lab 1](1-meet-your-agent.md) · [Overview](../README.md) · [Lab 3 →](3-plan-and-decompose.md)
+**Time:** 0:45–1:10 · [← Lab 1](1-meet-your-agent.md) · [Overview](../README.md) · [Lab 3 →](3-plan-and-decompose.md)
 
 ## Goal
 
@@ -24,6 +24,14 @@ Where are the role cards on the list page rendered, and which tests check what a
 ```
 
 You should hear about `src/components/RoleCard.astro` and `e2e-tests/home.spec.ts`.
+
+Now point Copilot at an exact file instead of letting it search. In the CLI and the app, type `@` and pick the file. In VS Code, type `#` and pick the file in place of `@src/lib/jobs.ts`.
+
+```plaintext
+Explain what @src/lib/jobs.ts does and which pages and tests use it. Don't change anything.
+```
+
+Pointing at files keeps the agent focused, which matters more as repositories grow.
 
 ## 2. Try a vague prompt (observe only)
 
@@ -98,9 +106,30 @@ Then open a pull request:
 - **App:** select **Create PR**, or enter `/pr-open`.
 - **VS Code:** ask `Push this branch and open a pull request with gh pr create.`, or use **Create Pull Request** in the GitHub Pull Requests view.
 
-## 8. Merge
+## 8. Prompt makeover (while the checks run)
 
-1. Open the PR on GitHub and read the **Files changed** tab. The **Run tests** checks take a few minutes. If you're short on time, you can merge before they finish.
+The **Run tests** checks on your PR take a few minutes. Use the time to practise: rewrite each prompt below with a goal, context, constraints and verification.
+
+1. `Add sorting.`
+2. `Fix the apply form.`
+3. `Write some tests.`
+
+Then switch to **Plan** mode (see step 2), send your sorting prompt and compare the plan with what you got for `Add locations to the cards.` Don't build it: keep the prompt for [Lab 8](8-challenge-round.md). Switch back afterwards.
+
+<details>
+<summary>Example rewrites</summary>
+
+1. `Add a sort control to the roles list on the home page so candidates can sort by title (A–Z and Z–A) and by posted date (newest and oldest first). Keep newest first as the default. Put the sorting logic in a pure helper in src/lib/ with unit tests, give the control a visible label and data-testid="role-sort", and add Playwright tests for one title sort and one date sort. Run the quality checks.`
+2. `Review the apply form on the role detail pages against .github/instructions/ui.instructions.md. List gaps in labels, required fields and validation messages in priority order, with the file for each. Don't change anything yet.`
+3. `Add unit tests for the helpers in src/lib/jobs.ts that aren't covered yet, following .github/instructions/unit-tests.instructions.md. Don't change the helpers. Run npm run test:unit and list the cases you added.`
+
+The second rewrite asks for a review instead of a fix: when you don't know yet what's wrong, ask before you change.
+
+</details>
+
+## 9. Merge
+
+1. Open the PR on GitHub and read the **Files changed** tab. If the checks are still running and you're short on time, you can merge before they finish.
 2. Select **Merge pull request** > **Confirm merge**.
 3. Update `main` in your environment, or ask Copilot to do it:
 
@@ -112,10 +141,14 @@ Then open a pull request:
 ## Done when
 
 - Role cards show the location, the checks pass and your PR is merged.
+- You've rewritten at least two of the makeover prompts.
 
-## Finish early?
+## Extra challenges
 
-- Before merging, run `/review` (CLI or app) or request **Copilot** as a reviewer on the PR.
+Ahead of the agenda? Try these:
+
+- Before you merge, run `/review` (CLI or app) or request **Copilot** as a reviewer on the PR.
 - Ask Copilot to explain the diff as if it were reviewing a colleague's PR.
+- Send your rewritten apply-form prompt and check the findings against `.github/instructions/ui.instructions.md` yourself. Which one would you fix first?
 
 [Next: Lab 3, Plan and decompose →](3-plan-and-decompose.md)

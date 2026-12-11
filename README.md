@@ -10,6 +10,7 @@ You'll take a small but realistic web app from GitHub issue to merged pull reque
 
 - Write prompts with a clear goal, context, constraints and a way to verify the result.
 - Break a feature into small, verifiable steps in plan mode before the agent builds it.
+- Work in short loops: review the result, give specific feedback and verify again.
 - Make Copilot follow your team's conventions with repository and path-specific instructions.
 - Turn repeatable workflows into skills that Copilot loads when they're relevant.
 - Extend Copilot with MCP servers and create a custom QA agent.
@@ -21,16 +22,16 @@ You'll take a small but realistic web app from GitHub issue to merged pull reque
 |---|---|
 | 0:00–0:30 | Presentation: coding with agents in GitHub Copilot. Join the organization and start your codespace during the talk. |
 | 0:30–0:45 | [Lab 0: Join and set up](instructions/0-join-and-setup.md) · [Lab 1: Meet your agent](instructions/1-meet-your-agent.md) |
-| 0:45–1:05 | [Lab 2: Prompting fundamentals and your first pull request](instructions/2-prompting-fundamentals.md) |
-| 1:05–1:35 | [Lab 3: Plan and decompose a feature](instructions/3-plan-and-decompose.md) |
-| 1:35–1:45 | Break |
-| 1:45–2:00 | [Lab 4: Custom instructions](instructions/4-custom-instructions.md) |
-| 2:00–2:20 | [Lab 5: Skills](instructions/5-skills.md) |
-| 2:20–2:40 | [Lab 6: MCP and a custom QA agent](instructions/6-agents-and-mcp.md) |
-| 2:40–2:50 | [Lab 7: Ship it](instructions/7-ship-it-and-wrap-up.md) |
-| 2:50–3:00 | Wrap-up, team playbook and Q&A |
+| 0:45–1:10 | [Lab 2: Prompting fundamentals and your first pull request](instructions/2-prompting-fundamentals.md) |
+| 1:10–1:40 | [Lab 3: Plan and decompose a feature](instructions/3-plan-and-decompose.md) |
+| 1:40–1:50 | Break |
+| 1:50–2:05 | [Lab 4: Custom instructions](instructions/4-custom-instructions.md) |
+| 2:05–2:25 | [Lab 5: Skills](instructions/5-skills.md) |
+| 2:25–2:45 | [Lab 6: MCP and a custom QA agent](instructions/6-agents-and-mcp.md) |
+| 2:45–2:55 | [Lab 7: Ship it](instructions/7-ship-it-and-wrap-up.md) |
+| 2:55–3:00 | Wrap-up, team playbook and Q&A |
 
-Times are relative to the start of the session. Finished early? Try the [stretch exercises](instructions/8-stretch.md). Keep the [cheat sheet](cheatsheet.md) open in a tab.
+Times are relative to the start of the session. Ahead of the agenda? Every lab ends with extra challenges, and [Lab 8: Challenge round](instructions/8-challenge-round.md) has four levels of practice on the other issues in your repository. Keep the [cheat sheet](cheatsheet.md) open in a tab.
 
 ## Before you start
 
@@ -63,7 +64,7 @@ Facilitators: see the [facilitator guide](facilitator-guide.md).
 
 ## Credits and licence
 
-Adapted by Nathan Brahmbhatt from [Coding with agents in GitHub Copilot CLI (ILL234)](https://github.com/microsoft/frontiertour27-ILL234-coding-with-agents-in-github-copilot-cli) by [Christopher Harrison](https://github.com/geektrainer), and the [Caldova Careers](https://github.com/github-samples/caldova-careers) sample app. Changes: a 3-hour format, steps for Copilot CLI, VS Code and the GitHub Copilot app, new prompting and skill-authoring exercises, and setup for the workshop organization.
+Adapted by Nathan Brahmbhatt from [Coding with agents in GitHub Copilot CLI (ILL234)](https://github.com/microsoft/frontiertour27-ILL234-coding-with-agents-in-github-copilot-cli) by [Christopher Harrison](https://github.com/geektrainer), and the [Caldova Careers](https://github.com/github-samples/caldova-careers) sample app. Changes: a 3-hour format, steps for Copilot CLI, VS Code and the GitHub Copilot app, new prompting, instruction, skill-authoring and QA exercises, a challenge round, and setup for the workshop organization.
 
 Documentation is licensed under [CC BY-SA 4.0](LICENSE-DOCS) and code under the [MIT License](LICENSE). See also [instructions/LICENSE](instructions/LICENSE).
 

@@ -1,6 +1,6 @@
 # Lab 7: Ship it
 
-**Time:** 2:40–2:50, wrap-up until 3:00 · [← Lab 6](6-agents-and-mcp.md) · [Overview](../README.md) · [Stretch →](8-stretch.md)
+**Time:** 2:45–2:55, wrap-up until 3:00 · [← Lab 6](6-agents-and-mcp.md) · [Overview](../README.md) · [Lab 8 →](8-challenge-round.md)
 
 ## Goal
 
@@ -20,7 +20,13 @@ Review the feature, open a pull request, let Copilot help review it, and merge.
    - **CLI:** `/pr create`
    - **App:** **Create PR**, or `/pr-open`
    - **VS Code:** ask `Push this branch and open a pull request with gh pr create. Reference the filtering issue so it closes on merge.`
-5. Optional: on the PR page, open **Reviewers** and select **Copilot** to request a Copilot code review. Read the comments and ask your agent to address the ones you agree with.
+5. Ask Copilot for a review. On the PR page, open **Reviewers** and select **Copilot**. If Copilot isn't listed, run `/review` in the CLI or app instead, or skip this step. When the comments arrive, send:
+
+   ```plaintext
+   Read the review comments on my pull request. Address the ones about correctness or accessibility, explain any you think we should skip, and push the changes.
+   ```
+
+   In the **app**, you can also use `/pr-resolve-comments`.
 6. Merge:
    - **CLI:** after your review, enter `/pr agentmerge`. Copilot watches the checks and merges when they pass. It doesn't bypass required approvals, branch protection or repository settings.
    - **App:** enter `/pr-merge`. If checks fail or review comments need work, use `/pr-fix-checks` or `/pr-resolve-comments`.
@@ -58,4 +64,10 @@ The workshop organization is deleted on 14 December 2026. To keep your repositor
 
 - Your filtering PR is merged and the issue is closed.
 
-[Stretch exercises →](8-stretch.md)
+## Extra challenges
+
+- If you created the `release-notes` skill in Lab 5, ask `Write release notes for everything we merged today.`
+- In the CLI, export this session with `/share file` and skim it. Which prompts would you reuse with your team?
+- Take on [Lab 8: Challenge round](8-challenge-round.md).
+
+[Lab 8: Challenge round →](8-challenge-round.md)

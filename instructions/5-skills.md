@@ -1,6 +1,6 @@
 # Lab 5: Skills
 
-**Time:** 2:00–2:20 · [← Lab 4](4-custom-instructions.md) · [Overview](../README.md) · [Lab 6 →](6-agents-and-mcp.md)
+**Time:** 2:05–2:25 · [← Lab 4](4-custom-instructions.md) · [Overview](../README.md) · [Lab 6 →](6-agents-and-mcp.md)
 
 ## Goal
 
@@ -67,9 +67,12 @@ Adding a job posting is a typical repeatable task: there's a schema, a house sty
 - The quality-checks skill reports results in the new format.
 - Your add-job-posting skill exists and added the Utrecht role.
 
-## Finish early?
+## Extra challenges
 
-- Browse community skills in [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/main/skills) and pick one that would help your team.
+Ahead of the agenda? Try these:
+
 - Ask Copilot to add a short checklist to your skill for reviewing a new posting before it's published.
+- Create a `release-notes` skill that writes release notes from the pull requests merged into `main`, grouped into features, fixes and documentation, in plain language for non-developers. Try it in [Lab 7](7-ship-it-and-wrap-up.md) after you merge.
+- Browse community skills in [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/main/skills) and pick one that would help your team.
 
 [Next: Lab 6, MCP and a custom QA agent →](6-agents-and-mcp.md)

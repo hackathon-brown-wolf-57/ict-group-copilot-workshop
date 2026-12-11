@@ -1,6 +1,6 @@
 # Lab 4: Custom instructions
 
-**Time:** 1:45–2:00 · [← Lab 3](3-plan-and-decompose.md) · [Overview](../README.md) · [Lab 5 →](5-skills.md)
+**Time:** 1:50–2:05 · [← Lab 3](3-plan-and-decompose.md) · [Overview](../README.md) · [Lab 5 →](5-skills.md)
 
 ## Goal
 
@@ -53,7 +53,35 @@ See how repository instructions shape Copilot's work, then change a coding stand
 > [!TIP]
 > In VS Code, expand the references at the top of a response to see which instruction files were used. In the CLI or the app, ask Copilot which instruction files it used.
 
-## 3. Back at work
+## 3. Add a path-specific instruction file
+
+Path-specific instructions load only when Copilot works on matching files, so they can be detailed without crowding every request.
+
+1. Create `.github/instructions/accessibility.instructions.md` with this content and save it:
+
+   ```markdown
+   ---
+   description: 'Accessibility rules for Caldova Careers pages and components'
+   applyTo: '**/*.astro'
+   ---
+
+   # Accessibility rules
+
+   - Every search, filter, sort or form control has a visible label that is connected to the control.
+   - When a search, filter or sort changes the roles list, announce the number of matching roles in an `aria-live="polite"` region.
+   - Every control works with the keyboard alone, and the focus indicator stays visible.
+   - Empty states explain why nothing is shown and offer a way to reset.
+   ```
+
+2. In the same conversation, send:
+
+   ```plaintext
+   Review the filter controls you built against the instruction files that apply to them, including the new accessibility instructions. Fix any gaps, update the tests to cover them, and run the relevant checks.
+   ```
+
+3. Review the changes. Did Copilot add a live region for the number of matching roles? Did it change only what the rules required?
+
+## 4. Back at work
 
 To create instructions for your own repositories:
 
@@ -65,9 +93,14 @@ Keep them short and specific: how to build and test, conventions that aren't obv
 ## Done when
 
 - The filtering code has TSDoc comments and the checks still pass.
+- Your accessibility instructions exist and the filter controls follow them.
 
-## Finish early?
+## Extra challenges
 
-Ask Copilot to draft one more path-specific instruction file based on patterns it sees in `src/components/`, then review the draft before you keep it.
+Ahead of the agenda? Try these:
+
+- Ask Copilot to draft one more path-specific instruction file based on patterns it sees in `src/components/`, then review the draft before you keep it.
+- Ask `Which instruction files did you use for your last change, and which rule changed the result most?`
+- Draft the five instructions you'd add to your own team's main repository: how to build and test, the conventions new colleagues always miss, and what the agent must never do. Keep the draft outside this public repository.
 
 [Next: Lab 5, Skills →](5-skills.md)

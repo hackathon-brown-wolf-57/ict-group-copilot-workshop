@@ -1,6 +1,6 @@
 # Lab 3: Plan and decompose a feature
 
-**Time:** 1:05–1:35 · [← Lab 2](2-prompting-fundamentals.md) · [Overview](../README.md) · [Lab 4 →](4-custom-instructions.md)
+**Time:** 1:10–1:40 · [← Lab 2](2-prompting-fundamentals.md) · [Overview](../README.md) · [Lab 4 →](4-custom-instructions.md)
 
 ## Goal
 
@@ -115,9 +115,23 @@ Watch Copilot work through the plan, write code and run the tests. This takes se
 
 - Filtering works in the browser and the checks pass.
 
-## Finish early?
+## Extra challenges
+
+Ahead of the agenda? Try these:
 
 - Ask `Which parts of the plan changed during implementation, and why?`
 - Ask Copilot to add a test for any acceptance criterion that isn't covered yet.
+- **Decompose an epic.** Practise on a bigger issue in a second session, so your filtering plan stays intact:
+  - **CLI:** open a second terminal (**+** in the terminal panel) and run `copilot --yolo --enable-all-github-mcp-tools`. You can do this while autopilot is still building.
+  - **VS Code:** after the build finishes, select **New Chat** (**+**). Return to your Lab 3 conversation from the chat history afterwards.
+  - **App:** start a second session on the same repository.
+
+  Switch the new session to **Plan** mode and send:
+
+  ```plaintext
+  Read the issue "Add department pages" in this repository. Break it into three to five sub-issues that can each be built, reviewed and merged on their own. For each one, give a title, acceptance criteria, the files likely to change and how it will be tested. Say which sub-issues can be built in parallel. Don't change any files.
+  ```
+
+  Compare the result with how you would have split it. If you're happy with it, ask Copilot to create the sub-issues on GitHub and link them to the original issue. You can build them in [Lab 8](8-challenge-round.md).
 
 [Next: Lab 4, Custom instructions →](4-custom-instructions.md)

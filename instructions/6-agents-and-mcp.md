@@ -1,6 +1,6 @@
 # Lab 6: MCP and a custom QA agent
 
-**Time:** 2:20–2:40 · [← Lab 5](5-skills.md) · [Overview](../README.md) · [Lab 7 →](7-ship-it-and-wrap-up.md)
+**Time:** 2:25–2:45 · [← Lab 5](5-skills.md) · [Overview](../README.md) · [Lab 7 →](7-ship-it-and-wrap-up.md)
 
 ## Goal
 
@@ -75,14 +75,37 @@ A custom agent is a specialized version of Copilot defined in a Markdown profile
 
 3. Read the pass, fail or blocked report. Let the agent add missing tests if you agree. It should ask before it touches implementation code.
 
+## 5. Iterate until it's ready
+
+Agents rarely get everything right the first time. Work in short loops: fix one thing, verify it, repeat.
+
+1. If every requirement passed, give the QA agent a harder job first:
+
+   ```plaintext
+   Use Playwright MCP to check the filters with the keyboard only, and check that the number of matching roles is announced as our accessibility instructions require. Report pass, fail or blocked with evidence.
+   ```
+
+2. Switch back to the default agent. In the **CLI or app**, enter `/agent` and choose **Default**. In **VS Code**, choose **Agent** in the agent picker.
+3. Send:
+
+   ```plaintext
+   Fix the most important failed item from the QA report. Keep the change small, add or update a test that proves the fix, and run the relevant checks.
+   ```
+
+4. Select the QA agent again and ask it to check that item. Repeat while you have time.
+
 ## Done when
 
 - Copilot checked the feature in a real browser through Playwright MCP.
 - Your QA agent produced a pass, fail or blocked report.
+- You fixed at least one finding and the QA agent confirmed the fix.
 
-## Finish early?
+## Extra challenges
 
-- Switch back to the default agent and fix one finding from the QA report.
+Ahead of the agenda? Try these:
+
+- Ask Copilot to use Playwright MCP to take screenshots of the home page at 375 and 1280 pixels wide and describe any layout problems.
 - In VS Code, commit `.vscode/mcp.json` so the whole team gets the same MCP servers.
+- In VS Code, add the GitHub MCP server: run **MCP: Add Server**, choose **HTTP** and enter `https://api.githubcopilot.com/mcp/`. Then ask about the open issues in your repository without using `gh`.
 
 [Next: Lab 7, Ship it →](7-ship-it-and-wrap-up.md)

@@ -18,7 +18,7 @@ ICT Group Dev AI Day · Friday 11 December 2026 · Organization: [hackathon-brow
 Check these in the organization settings before participants arrive.
 
 - [ ] **Copilot seats:** participants get a seat when they join through the sign-up link. Test with a second account and check <https://github.com/settings/copilot>.
-- [ ] **Copilot policies:** Copilot CLI, Copilot Chat in the IDE and Copilot Chat on github.com are enabled. Also enable **MCP servers in Copilot** (Labs 1 and 6) and, optionally, **Copilot code review** (Lab 7) and **Copilot cloud agent** (stretch exercises).
+- [ ] **Copilot policies:** Copilot CLI, Copilot Chat in the IDE and Copilot Chat on github.com are enabled. Also enable **MCP servers in Copilot** (Labs 1 and 6) and, optionally, **Copilot code review** (Lab 7) and **Copilot cloud agent** (Lab 8).
 - [ ] **Codespaces:** to have the organization pay for codespaces, enable Codespaces for all members with organization ownership and set a Codespaces budget. Otherwise participants can still create codespaces on these public repositories, billed to their personal account's free monthly usage.
 - [ ] **Actions:** allowed for the organization's repositories, including `actions/checkout`, `actions/setup-node` and `actions/upload-artifact`. The template's bootstrap workflow creates the 9 issues in each new repository.
 - [ ] **Repository creation:** members can create public repositories.
@@ -29,16 +29,27 @@ Check these in the organization settings before participants arrive.
 |---|---|---|
 | 0:00–0:30 | Presentation | Show the sign-up link and the template link early. Ask participants to join, create their repository and start a codespace while you talk. |
 | 0:30–0:45 | Labs 0 and 1 | Demo Copilot CLI in a codespace. Help anyone without a seat or issues. |
-| 0:45–1:05 | Lab 2 | Show the vague and the specific prompt side by side. |
-| 1:05–1:35 | Lab 3 | Stress the decomposition prompt and answering the plan questions. Autopilot takes several minutes. |
-| 1:35–1:45 | Break | Autopilot runs can continue during the break. |
-| 1:45–2:00 | Lab 4 | Instructions change behavior without changing the prompt. |
-| 2:00–2:20 | Lab 5 | Part B, the add-job-posting skill, is new compared with the original lab. |
-| 2:20–2:40 | Lab 6 | Playwright MCP needs Chromium, which the codespace installs. |
-| 2:40–2:50 | Lab 7 | Merge with `/pr agentmerge`, `/pr-merge` or on GitHub. |
-| 2:50–3:00 | Wrap-up | Team playbook and Q&A. Remind participants to fork their repositories. |
+| 0:45–1:10 | Lab 2 | Show the vague and the specific prompt side by side. Participants do the prompt makeover while their PR checks run. |
+| 1:10–1:40 | Lab 3 | Stress the decomposition prompt and answering the plan questions. Autopilot takes several minutes. |
+| 1:40–1:50 | Break | Autopilot runs can continue during the break. |
+| 1:50–2:05 | Lab 4 | Instructions change behavior without changing the prompt. The accessibility file shows path-specific instructions at work. |
+| 2:05–2:25 | Lab 5 | Part B, the add-job-posting skill, is new compared with the original lab. |
+| 2:25–2:45 | Lab 6 | Playwright MCP needs Chromium, which the codespace installs. Step 5 is the iterate loop: fix one thing, verify, repeat. |
+| 2:45–2:55 | Lab 7 | Merge with `/pr agentmerge`, `/pr-merge` or on GitHub. |
+| 2:55–3:00 | Wrap-up | Team playbook and Q&A. Remind participants to fork their repositories. |
 
-If you're running late, skip step 2 of Lab 6 and leave Lab 8 as homework.
+## Pacing
+
+The core path fills the agenda for most participants. Every lab ends with **Extra challenges**, and [Lab 8: Challenge round](instructions/8-challenge-round.md) has four levels, from a 15-minute single-prompt exercise to open-ended work, so fast participants don't run out of work.
+
+| Checkpoint | Most participants should have | If the room is behind |
+|---|---|---|
+| 1:10 | Merged the Lab 2 PR | Skip the prompt makeover and merge before the checks finish. |
+| 1:40 | Filtering working in the browser | Let autopilot finish during the break. |
+| 2:25 | Accessibility instructions applied and the add-job-posting skill created | Skip Part A of Lab 5. |
+| 2:45 | A QA report and one fix | Skip step 2 and step 5 of Lab 6. |
+
+If the room is ahead, point people to the extra challenges and then to Lab 8.
 
 ## Troubleshooting
 

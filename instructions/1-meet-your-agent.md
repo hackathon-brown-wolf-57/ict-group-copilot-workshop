@@ -124,8 +124,12 @@ Approve tool calls as they appear, once or for the session. You'll switch betwee
 - You have a session running in your repository.
 - Copilot found the filtering issue and gave you its URL.
 
-## Finish early?
+## Extra challenges
 
-Ask Copilot how job postings are stored and how the apply flow saves data, then compare its answer with `README.md`.
+Ahead of the agenda? Try these:
+
+- Ask Copilot how job postings are stored and how the apply flow saves data, then compare its answer with `README.md`.
+- Ask for a Mermaid diagram of how the home page gets its job data, and check the diagram against the code.
+- Ask which checks you should run before you open a pull request in this repository, and where that's documented.
 
 [Next: Lab 2, Prompting fundamentals →](2-prompting-fundamentals.md)
